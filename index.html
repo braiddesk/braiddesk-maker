@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BraidDesk — Business software built for braiders</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --dark: #1A1410;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --amber: #C8762A;
+    --amber-light: #FAF0E3;
+    --muted: #6B6358;
+    --border: rgba(26,20,16,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(247,243,238,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -0.5px; color: var(--dark); }
+  .nav-brand span { color: var(--teal); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta {
+    background: var(--teal); color: white;
+    font-size: 14px; font-weight: 500;
+    padding: 10px 22px; border-radius: 100px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: #085041; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(0deg, var(--dark) 0, var(--dark) 1px, transparent 1px, transparent 60px),
+                      repeating-linear-gradient(90deg, var(--dark) 0, var(--dark) 1px, transparent 1px, transparent 60px);
+  }
+  .hero-blob {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #9FE1CB 0%, #E1F5EE 50%, transparent 70%);
+    opacity: 0.5;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal-light); border: 1px solid #9FE1CB;
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 12px; font-weight: 500; color: var(--teal);
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-mid); }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(46px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--dark);
+    max-width: 680px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero-sub {
+    font-size: 18px; line-height: 1.7; color: var(--muted);
+    max-width: 480px; margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    padding: 14px 28px; border-radius: 100px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #2C2420; transform: translateY(-1px); }
+  .btn-ghost {
+    font-size: 14px; color: var(--muted); text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--dark); }
+  .hero-social-proof {
+    margin-top: 56px;
+    display: flex; align-items: center; gap: 16px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .avatars { display: flex; }
+  .avatars .av {
+    width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; margin-left: -10px;
+  }
+  .avatars .av:first-child { margin-left: 0; }
+  .av-1 { background: #9FE1CB; color: #085041; }
+  .av-2 { background: #CECBF6; color: #3C3489; }
+  .av-3 { background: #FAC775; color: #633806; }
+  .av-4 { background: #F5C4B3; color: #712B13; }
+  .proof-text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .proof-text strong { color: var(--dark); font-weight: 500; }
+
+  /* FEATURES */
+  .features {
+    padding: 100px 48px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 16px;
+  }
+  .section-h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -1.5px; line-height: 1.1;
+    color: var(--dark); max-width: 540px;
+    margin-bottom: 64px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+
+  /* NEW FEATURES SECTION */
+  .new-features {
+    margin-top: 0;
+  }
+  .new-features-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--amber-light); border: 1px solid rgba(200,118,42,0.25);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 12px; font-weight: 500; color: var(--amber);
+    margin-bottom: 16px;
+  }
+  .new-features h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    letter-spacing: -1px; line-height: 1.1;
+    color: var(--dark); margin-bottom: 48px; max-width: 500px;
+  }
+  .new-features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .new-feat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .new-feat-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(26,20,16,0.08); }
+  .new-feat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .card-walkin::before { background: linear-gradient(90deg, #1D9E75, #9FE1CB); }
+  .card-birthday::before { background: linear-gradient(90deg, #E8628A, #F5A5BB); }
+  .card-analytics::before { background: linear-gradient(90deg, #5E7BDD, #A5B8F5); }
+  .card-marketing::before { background: linear-gradient(90deg, #C8762A, #FAC775); }
+  .nf-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 22px;
+  }
+  .icon-walkin { background: #E1F5EE; }
+  .icon-birthday { background: #FDEEF3; }
+  .icon-analytics { background: #EEF1FD; }
+  .icon-marketing { background: var(--amber-light); }
+  .new-feat-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--dark); margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .new-feat-card p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 20px; }
+  .feat-bullets { display: flex; flex-direction: column; gap: 7px; }
+  .feat-bullet { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--dark); }
+  .bullet-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); margin-top: 6px; flex-shrink: 0; }
+  .card-birthday .bullet-dot { background: #E8628A; }
+  .card-analytics .bullet-dot { background: #5E7BDD; }
+  .card-marketing .bullet-dot { background: var(--amber); }
+  .feature-card {
+    background: var(--cream);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .feature-card:hover { background: white; }
+  .feature-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--teal-light); border: 1px solid #9FE1CB;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feature-icon svg { width: 20px; height: 20px; stroke: var(--teal); }
+  .feature-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px; color: var(--dark);
+    margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* PROBLEM SECTION */
+  .problem {
+    background: var(--dark); color: var(--cream);
+    padding: 100px 48px;
+  }
+  .problem-inner { max-width: 1100px; margin: 0 auto; }
+  .problem-inner .section-label { color: #5DCAA5; }
+  .problem-inner .section-h2 { color: var(--cream); max-width: 700px; }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: start;
+  }
+  .problem-list { display: flex; flex-direction: column; gap: 20px; }
+  .problem-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+  }
+  .problem-x {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(200, 60, 60, 0.15); border: 1px solid rgba(200,60,60,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 13px; color: #F09595;
+  }
+  .problem-text { font-size: 14px; color: rgba(247,243,238,0.75); line-height: 1.6; font-weight: 300; }
+  .problem-text strong { color: var(--cream); font-weight: 500; }
+  .solution-card {
+    background: var(--teal); border-radius: 20px;
+    padding: 40px 36px;
+  }
+  .solution-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: white; margin-bottom: 16px;
+    letter-spacing: -0.5px; line-height: 1.2;
+  }
+  .solution-card p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; font-weight: 300; margin-bottom: 24px; }
+  .solution-features { display: flex; flex-direction: column; gap: 10px; }
+  .sol-feat {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: rgba(255,255,255,0.9);
+  }
+  .sol-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+  }
+
+  /* TESTIMONIAL / FOUNDER NOTE */
+  .founder {
+    padding: 100px 48px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .founder-inner {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: center;
+  }
+  .founder-photo {
+    aspect-ratio: 4/5; border-radius: 20px;
+    background: linear-gradient(135deg, #9FE1CB 0%, #E1F5EE 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px; color: #085041;
+    letter-spacing: -2px;
+  }
+  .founder-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.25; letter-spacing: -0.8px;
+    color: var(--dark); margin-bottom: 24px;
+  }
+  .founder-quote em { color: var(--teal); font-style: italic; }
+  .founder-attr { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .attr-line { width: 32px; height: 1px; background: var(--border); }
+
+  /* BETA CTA */
+  .beta {
+    background: var(--amber-light);
+    border-top: 1px solid rgba(200,118,42,0.15);
+    border-bottom: 1px solid rgba(200,118,42,0.15);
+    padding: 100px 48px;
+    text-align: center;
+  }
+  .beta-badge {
+    display: inline-block; background: var(--amber); color: white;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .beta h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: -2px; line-height: 1.05;
+    color: var(--dark); max-width: 660px;
+    margin: 0 auto 16px;
+  }
+  .beta h2 em { font-style: italic; color: var(--amber); }
+  .beta p { font-size: 16px; color: var(--muted); font-weight: 300; max-width: 420px; margin: 0 auto 40px; line-height: 1.7; }
+  .waitlist-form {
+    display: flex; gap: 10px; justify-content: center;
+    max-width: 480px; margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .waitlist-input {
+    flex: 1; min-width: 220px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; padding: 14px 20px;
+    border: 1px solid rgba(200,118,42,0.3);
+    border-radius: 100px; background: white;
+    color: var(--dark); outline: none;
+    transition: border-color 0.2s;
+  }
+  .waitlist-input:focus { border-color: var(--amber); }
+  .waitlist-input::placeholder { color: #B0A898; }
+  .waitlist-btn {
+    background: var(--amber); color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 14px 26px; border-radius: 100px;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .waitlist-btn:hover { background: #A86220; transform: translateY(-1px); }
+  .beta-perks {
+    display: flex; justify-content: center; gap: 32px;
+    margin-top: 32px; flex-wrap: wrap;
+  }
+  .perk { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .perk-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); }
+  .success-msg { display: none; font-size: 16px; color: var(--teal); font-weight: 500; padding: 16px; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+  .footer-brand { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--dark); }
+  .footer-brand span { color: var(--teal); }
+  footer p { font-size: 13px; color: var(--muted); }
+
+
+  /* RETENTION SECTION */
+  .retention {
+    padding: 100px 48px;
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .retention-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+  .retention-blob {
+    position: absolute; left: -200px; bottom: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.15) 0%, transparent 70%);
+  }
+  .retention .section-label { color: #5DCAA5; margin-bottom: 16px; }
+  .retention-header { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .retention-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -1.5px; line-height: 1.1;
+    color: var(--cream);
+  }
+  .retention-header h2 em { color: #5DCAA5; font-style: italic; }
+  .retention-header p { font-size: 16px; color: rgba(247,243,238,0.6); line-height: 1.7; font-weight: 300; }
+  .retention-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .ret-stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 28px 24px;
+    text-align: center;
+  }
+  .ret-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px; color: #5DCAA5;
+    letter-spacing: -2px; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .ret-stat-label { font-size: 13px; color: rgba(247,243,238,0.6); line-height: 1.5; }
+  .retention-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ret-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 28px 24px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .ret-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); }
+  .ret-icon { font-size: 28px; margin-bottom: 16px; }
+  .ret-card h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px; color: var(--cream);
+    margin-bottom: 10px; letter-spacing: -0.3px;
+  }
+  .ret-card p { font-size: 13px; color: rgba(247,243,238,0.6); line-height: 1.65; font-weight: 300; }
+
+  /* PORTFOLIO SECTION */
+  .portfolio {
+    padding: 100px 48px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .portfolio-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .portfolio-text .section-label { margin-bottom: 16px; }
+  .portfolio-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    letter-spacing: -1.2px; line-height: 1.1;
+    color: var(--dark); margin-bottom: 16px;
+  }
+  .portfolio-text h2 em { color: var(--teal); font-style: italic; }
+  .portfolio-text p { font-size: 15px; color: var(--muted); line-height: 1.7; font-weight: 300; margin-bottom: 28px; }
+  .portfolio-perks { display: flex; flex-direction: column; gap: 12px; }
+  .port-perk { display: flex; align-items: flex-start; gap: 12px; }
+  .port-perk-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--teal-light); display: flex; align-items: center;
+    justify-content: center; font-size: 14px; flex-shrink: 0; margin-top: 1px;
+  }
+  .port-perk-text strong { display: block; font-size: 13px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+  .port-perk-text span { font-size: 12px; color: var(--muted); }
+  .portfolio-mockup {
+    background: var(--dark);
+    border-radius: 20px; overflow: hidden;
+    aspect-ratio: 4/5;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+    padding: 3px;
+  }
+  .mock-photo {
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 300;
+    position: relative; overflow: hidden;
+  }
+  .mp-1 { background: linear-gradient(135deg, #2A4A3E 0%, #1A2E27 100%); grid-row: span 2; }
+  .mp-2 { background: linear-gradient(135deg, #3A2A1A 0%, #2A1A0A 100%); }
+  .mp-3 { background: linear-gradient(135deg, #1A1A3A 0%, #0A0A2A 100%); }
+  .mock-label {
+    position: absolute; bottom: 8px; left: 8px; right: 8px;
+    background: rgba(0,0,0,0.6); border-radius: 6px;
+    padding: 5px 8px; font-size: 10px; color: rgba(255,255,255,0.8);
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+  }
+
+  @media (max-width: 768px) {
+    .retention-header { grid-template-columns: 1fr; }
+    .retention-stats { grid-template-columns: 1fr; }
+    .retention-cards { grid-template-columns: 1fr; }
+    .portfolio-inner { grid-template-columns: 1fr; }
+    .portfolio-mockup { display: none; }
+    .new-features-grid { grid-template-columns: 1fr; }
+    .retention { padding: 60px 20px; }
+    .portfolio { padding: 60px 20px; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 20px 60px; }
+    .features { padding: 60px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .problem { padding: 60px 20px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .founder { padding: 60px 20px; }
+    .founder-inner { grid-template-columns: 1fr; }
+    .founder-photo { display: none; }
+    .beta { padding: 60px 20px; }
+    footer { padding: 30px 20px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Braid<span>Desk</span></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#why">Why us</a>
+    <a href="#beta">Beta</a>
+  </div>
+  <a href="#beta" class="nav-cta">Join beta — free</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      Built by a braider, for braiders
+    </div>
+    <h1>Your chair<br/>deserves better<br/><em>software.</em></h1>
+    <p class="hero-sub">BraidDesk is the only business tool designed around how braiders actually work — client hair profiles, style history, deposits, and appointments in one place.</p>
+    <div class="hero-actions">
+      <a href="#beta" class="btn-primary">Join the free beta →</a>
+      <a href="#features" class="btn-ghost">See how it works ↓</a>
+    </div>
+    <div class="hero-social-proof">
+      <div class="avatars">
+        <div class="av av-1">AM</div>
+        <div class="av av-2">TJ</div>
+        <div class="av av-3">KB</div>
+        <div class="av av-4">RD</div>
+      </div>
+      <div class="proof-text">
+        <strong>47 braiders</strong> on the waitlist<br/>
+        Spots for 20 beta testers — join free
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">What it does</div>
+  <h2 class="section-h2">Everything you need. Nothing you don't.</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <h3>Hair profiles</h3>
+      <p>Store hair type, density, scalp sensitivity, allergies, and photo references for every client. No more relying on memory six weeks later.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </div>
+      <h3>Smart booking</h3>
+      <p>Set real durations per service — knotless braids aren't 30 minutes. Clients pick slots that actually work for the style they're booking.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M7 10h4M13 10h4M7 14h2"/></svg>
+      </div>
+      <h3>Deposit collection <span style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;background:var(--teal-light);color:var(--teal);padding:2px 8px;border-radius:100px;vertical-align:middle;letter-spacing:0;">optional</span></h3>
+      <p>Collect deposits at booking to stop no-shows before they happen — or waive them anytime. Track what's paid, pending, or waived — all in one view.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg>
+      </div>
+      <h3>Style history</h3>
+      <p>Attach photos and notes to every appointment. See exactly what you did last time — parting, size, length, extensions used.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h3>Auto reminders</h3>
+      <p>Automated texts go out 48 hours before each appointment. Clients confirm or reschedule — you find out before the morning of.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Client intake forms</h3>
+      <p>Send a link before the first appointment. New clients fill out their hair profile on their phone, and it lands straight in their record.</p>
+    </div>
+  </div>
+
+  <!-- NEW FEATURES -->
+  <div class="new-features" style="padding-top:80px;">
+    <div class="new-features-label">✦ New features</div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3vw,42px);letter-spacing:-1px;line-height:1.1;color:var(--dark);margin-bottom:48px;max-width:500px;">More ways BraidDesk<br/>has your back.</h3>
+    <div class="new-features-grid">
+
+      <div class="new-feat-card card-walkin">
+        <div class="nf-icon icon-walkin">🚶‍♀️</div>
+        <h4>Walk-in management</h4>
+        <p>Handle walk-in clients without the chaos. Log them on the spot, add to your queue, and keep your day running smoothly even when it goes off-script.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><div class="bullet-dot"></div>Quick-add a walk-in client in under 30 seconds</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Live queue view so you always know who's next</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Auto-estimates wait time based on current bookings</div>
+        </div>
+      </div>
+
+      <div class="new-feat-card card-birthday">
+        <div class="nf-icon icon-birthday">🎂</div>
+        <h4>Birthday reminders</h4>
+        <p>Never miss a client's birthday. BraidDesk automatically sends a personalized message — and optionally a promo — to bring them back to your chair.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><div class="bullet-dot"></div>Automated birthday texts or emails to every client</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Optional birthday discount to drive re-bookings</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Clients feel remembered — loyalty builds itself</div>
+        </div>
+      </div>
+
+      <div class="new-feat-card card-analytics">
+        <div class="nf-icon icon-analytics">📊</div>
+        <h4>Reporting & analytics</h4>
+        <p>Know your numbers without doing math. See your top services, busiest days, highest-spending clients, and monthly revenue — all in one dashboard.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><div class="bullet-dot"></div>Revenue by week, month, and service type</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Top clients ranked by spend and total visits</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>No-show rate tracking to measure deposit impact</div>
+        </div>
+      </div>
+
+      <div class="new-feat-card card-marketing">
+        <div class="nf-icon icon-marketing">📣</div>
+        <h4>Marketing tools</h4>
+        <p>Reach your clients directly — no algorithm, no middleman. Send promos, fill last-minute openings, and reward loyal clients without leaving the app.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><div class="bullet-dot"></div>Broadcast texts to all or filtered client groups</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Fill cancellations fast with a "who's free?" blast</div>
+          <div class="feat-bullet"><div class="bullet-dot"></div>Loyalty rewards for your most repeat clients</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section class="problem" id="why">
+  <div class="problem-inner">
+    <div class="section-label">Why BraidDesk</div>
+    <h2 class="section-h2" style="color:#F7F3EE;max-width:600px;">Generic tools weren't built for the way you work.</h2>
+    <div class="problem-grid">
+      <div class="problem-list">
+        <div class="problem-item">
+          <div class="problem-x">✕</div>
+          <div class="problem-text"><strong>Generic salon apps</strong> don't know the difference between 4C and 3A hair — you have to remember everything yourself.</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-x">✕</div>
+          <div class="problem-text"><strong>One-size-fits-all booking tools</strong> let clients book 30-minute slots for services that take 6 hours. You spend more time fixing bookings than braiding.</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-x">✕</div>
+          <div class="problem-text"><strong>Scattered notes and DMs</strong> don't track style history or allergies. One forgotten allergy is one too many.</div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-x">✕</div>
+          <div class="problem-text"><strong>No-show culture</strong> costs independent braiders hundreds of dollars a month — and most tools do nothing to stop it.</div>
+        </div>
+      </div>
+      <div class="solution-card">
+        <h3>BraidDesk was built from the chair up.</h3>
+        <p>Every feature was designed by someone who has actually sat behind a client for 6 hours and needed to remember what extensions they used last time, which side part she preferred, and whether she had a sensitive scalp.</p>
+        <div class="solution-features">
+          <div class="sol-feat"><div class="sol-check">✓</div>Hair-type–aware client profiles</div>
+          <div class="sol-feat"><div class="sol-check">✓</div>Service-accurate appointment durations</div>
+          <div class="sol-feat"><div class="sol-check">✓</div>Style reference photo storage</div>
+          <div class="sol-feat"><div class="sol-check">✓</div>Deposit collection + enforcement</div>
+          <div class="sol-feat"><div class="sol-check">✓</div>Automated reminders & confirmations</div>
+          <div class="sol-feat"><div class="sol-check">✓</div>Built-in intake questionnaire</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RETENTION & REFERRALS -->
+<section class="retention">
+  <div class="retention-blob"></div>
+  <div class="retention-inner">
+    <div class="section-label">Client retention & referrals</div>
+    <div class="retention-header">
+      <h2>Your best clients keep coming back.<br/><em>BraidDesk makes sure of it.</em></h2>
+      <p>Retention is everything in this business. One loyal client who books every 6 weeks is worth thousands a year. BraidDesk gives you the tools to build those relationships intentionally — not by accident.</p>
+    </div>
+    <div class="retention-stats">
+      <div class="ret-stat">
+        <div class="ret-stat-num">5×</div>
+        <div class="ret-stat-label">cheaper to retain a client than acquire a new one</div>
+      </div>
+      <div class="ret-stat">
+        <div class="ret-stat-num">67%</div>
+        <div class="ret-stat-label">of new bookings in hair come from word-of-mouth referrals</div>
+      </div>
+      <div class="ret-stat">
+        <div class="ret-stat-num">3×</div>
+        <div class="ret-stat-label">more revenue from repeat clients vs first-timers</div>
+      </div>
+    </div>
+    <div class="retention-cards">
+      <div class="ret-card">
+        <div class="ret-icon">🎂</div>
+        <h4>Birthday moments</h4>
+        <p>Auto-send a personalized birthday message — with an optional promo — on every client's big day. The most powerful retention tool is simply making someone feel remembered.</p>
+      </div>
+      <div class="ret-card">
+        <div class="ret-icon">🔁</div>
+        <h4>Re-booking nudges</h4>
+        <p>BraidDesk tracks how long since each client's last visit. When they're overdue, it sends a gentle "time for a refresh?" message automatically — so no one quietly slips away.</p>
+      </div>
+      <div class="ret-card">
+        <div class="ret-icon">🎁</div>
+        <h4>Referral tracking</h4>
+        <p>Know exactly who's sending you new clients. Log referrals, reward your ambassadors with perks or discounts, and double down on the people who grow your business for you.</p>
+      </div>
+      <div class="ret-card">
+        <div class="ret-icon">⭐</div>
+        <h4>Loyalty rewards</h4>
+        <p>Give repeat clients a reason to stay. Set up a simple points or visit-based reward — a free add-on after 5 visits, a discount at 10 — and watch retention climb.</p>
+      </div>
+      <div class="ret-card">
+        <div class="ret-icon">📣</div>
+        <h4>Client broadcasts</h4>
+        <p>Fill a last-minute cancellation in minutes. Send a text blast to your full list or a filtered group — "I have a spot tomorrow at 2pm" — and watch your calendar fill itself.</p>
+      </div>
+      <div class="ret-card">
+        <div class="ret-icon">📊</div>
+        <h4>Retention dashboard</h4>
+        <p>See your churn rate, average visit frequency, and top clients by lifetime value. Know who needs attention before you lose them — not after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <div class="portfolio-text">
+      <div class="section-label">Before & after gallery</div>
+      <h2>Every style you do is<br/><em>your best marketing.</em></h2>
+      <p>BraidDesk automatically builds your portfolio from appointment photos. Upload your before & after shots — they attach to the client record AND appear on your public stylist page. Stop losing your best work to an algorithm.</p>
+      <div class="portfolio-perks">
+        <div class="port-perk">
+          <div class="port-perk-icon">📸</div>
+          <div class="port-perk-text">
+            <strong>Auto-prompts after every appointment</strong>
+            <span>A reminder to upload your before & after so nothing gets forgotten</span>
+          </div>
+        </div>
+        <div class="port-perk">
+          <div class="port-perk-icon">🔗</div>
+          <div class="port-perk-text">
+            <strong>Shareable stylist portfolio page</strong>
+            <span>One link to send a new client — your work, your prices, your booking button</span>
+          </div>
+        </div>
+        <div class="port-perk">
+          <div class="port-perk-icon">🗂️</div>
+          <div class="port-perk-text">
+            <strong>Attached to each client's profile</strong>
+            <span>Pull up exactly what you did for Aaliyah 8 weeks ago in seconds</span>
+          </div>
+        </div>
+        <div class="port-perk">
+          <div class="port-perk-icon">📦</div>
+          <div class="port-perk-text">
+            <strong>Extension & product notes per style</strong>
+            <span>Log the brand, color, and length used so you can recreate it perfectly</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-mockup">
+      <div class="mock-photo mp-1">
+        <div class="mock-label">Aaliyah M. · Knotless box braids<br/>Apr 28, 2026</div>
+      </div>
+      <div class="mock-photo mp-2">
+        <div class="mock-label">Keisha B. · Goddess locs · May 4</div>
+      </div>
+      <div class="mock-photo mp-3">
+        <div class="mock-label">Tamara J. · Fulani braids · May 13</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER NOTE -->
+<section class="founder">
+  <div class="founder-inner">
+    <div class="founder-photo">JW</div>
+    <div>
+      <div class="section-label">From the founder</div>
+      <p class="founder-quote">"I was spending more time managing DMs and chasing deposits than actually braiding. I built the tool <em>I always needed.</em>"</p>
+      <div class="founder-attr">
+        <div class="attr-line"></div>
+        Jade Williams — braider & founder of BraidDesk
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BETA CTA -->
+<section class="beta" id="beta">
+  <div class="beta-badge">Free beta — limited spots</div>
+  <h2>Ready to run your<br/><em>business like a business?</em></h2>
+  <p>Join free. Be one of 20 braiders who shape BraidDesk before it launches. No credit card. No commitment.</p>
+  <div class="waitlist-form" id="wlForm">
+    <input class="waitlist-input" type="email" placeholder="your@email.com" id="emailInput" />
+    <button class="waitlist-btn" onclick="joinWaitlist()">Claim your spot →</button>
+  </div>
+  <div class="success-msg" id="successMsg">🌿 You're on the list! We'll be in touch soon.</div>
+  <div class="beta-perks">
+    <div class="perk"><div class="perk-dot"></div>Free for 60 days</div>
+    <div class="perk"><div class="perk-dot"></div>Weekly feedback calls</div>
+    <div class="perk"><div class="perk-dot"></div>Shape the features</div>
+    <div class="perk"><div class="perk-dot"></div>Locked-in founder pricing</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Braid<span>Desk</span></div>
+  <p>© 2026 BraidDesk. Made by a braider, for braiders.</p>
+</footer>
+
+<script>
+function joinWaitlist() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#E24B4A';
+    return;
+  }
+  document.getElementById('wlForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+}
+
+document.getElementById('emailInput').addEventListener('input', function() {
+  this.style.borderColor = '';
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
